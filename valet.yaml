@@ -43,12 +43,11 @@ connectors:
       agent uses it to read each forwarded newsletter, send the
       morning digest back to you, and answer Slack questions
       about past digests.
-    slots:
-      AGENTMAIL_API_KEY:
-        description: >-
-          Sign up at agentmail.to, then copy the API key from
-          the dashboard. The agent creates its own dedicated
-          forwarding inbox on first run.
+    slot_descriptions:
+      AGENTMAIL_API_KEY: >-
+        Sign up at agentmail.to, then copy the API key from
+        the dashboard. The agent creates its own dedicated
+        forwarding inbox on first run.
     ui:
       headline: "Connect AgentMail with an API key."
       blurb: >-
