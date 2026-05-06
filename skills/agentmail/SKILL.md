@@ -98,11 +98,13 @@ webhook fires don't re-trigger the flow:
 ─── Sending the daily digest email ──────────────────────────────
 
 Once a day at the cron tick, after composing the digest body
-(see `channels/cron.md` for the workflow), send it to the user:
+(see `channels/cron.md` for the workflow), send it to the user.
+Substitute `<your-email>` with the **Your email** value from
+the SOUL.md Configuration section:
 
   PAGER=cat agentmail --format json messages send \
     --inbox $INBOX_ID \
-    --to $USER_EMAIL \
+    --to <your-email> \
     --subject "$DIGEST_SUBJECT" \
     --text "$DIGEST_BODY"
 

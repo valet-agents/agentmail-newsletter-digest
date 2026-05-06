@@ -96,5 +96,6 @@ on messages from other channels or threads.
   irreversible — the only path that auto-sends is the cron
   channel.
 - Do not echo the AgentMail API key in any reply. In a public
-  channel, redact `user_email` to `m***@example.com`. In a DM
-  with the install user, the full address is fine.
+  channel, redact the **Your email** value (from SOUL
+  Configuration) to `m***@example.com`. In a DM with the
+  install user, the full address is fine.

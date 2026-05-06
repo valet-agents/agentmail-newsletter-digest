@@ -27,7 +27,7 @@ story:
       title: "It dedupes and ranks against your interests."
       body: >-
         Every morning, the agent picks the items most relevant
-        to your interests slot — and skips repeats.
+        to the interests you set in SOUL.md — and skips repeats.
       catalog: agentmail
     - role: outcome
       title: "One email, every morning."
@@ -42,18 +42,20 @@ connectors:
       The AgentMail CLI, preconfigured with your API key. The
       agent uses it to read each forwarded newsletter, send the
       morning digest back to you, and answer Slack questions
-      about past digests.
+      about past digests. Your email, interests, wake time, and
+      timezone live in SOUL.md (Configuration section) — edit
+      those before deploy.
     slot_descriptions:
       AGENTMAIL_API_KEY: >-
-        Sign up at agentmail.to, then copy the API key from
-        the dashboard. The agent creates its own dedicated
-        forwarding inbox on first run.
+        Sign up at agentmail.to and copy the API key from the
+        dashboard. The agent creates its dedicated forwarding
+        inbox on first run.
     ui:
       headline: "Connect AgentMail with an API key."
       blurb: >-
-        Mint an API key at agentmail.to and paste it. The agent
-        creates its dedicated newsletter inbox the first time
-        the webhook fires.
+        Mint an API key at agentmail.to and paste it. Edit your
+        email, interests, wake time, and timezone in SOUL.md
+        before deploy — the agent reads them every fire.
       done_note: "AgentMail connected"
 
 channels:

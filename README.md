@@ -10,6 +10,7 @@ A dedicated inbox you forward newsletters to. Each one summarized. Every morning
 - An [AgentMail](https://agentmail.to) account (mint an API key in the dashboard)
 - A Slack workspace where you can install the agent's bot and invite it to one channel
 - The ability to subscribe an AgentMail webhook to a public URL (the agent's webhook URL is provisioned automatically — you'll paste it into one CLI command after deploy)
+- Edit the Configuration section at the top of `SOUL.md` to set your email, interests, wake time, and timezone before clicking deploy.
 
 <table>
   <tr>
