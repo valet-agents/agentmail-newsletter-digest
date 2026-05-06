@@ -1,0 +1,84 @@
+name: agentmail-newsletter-digest
+display_name: AgentMail Newsletter Digest
+description: >-
+  Forward your newsletters to a dedicated AgentMail inbox. The
+  agent reads each one, ranks against your interests, and emails
+  back a tight 5-bullet digest every morning. The 99% you'd skim
+  becomes the 1% worth your time.
+category: personal
+
+example:
+  prompt: "What did I miss this week?"
+
+story:
+  hero: "Forward your newsletters. Get the day distilled in one email."
+  subheadline: >-
+    A dedicated inbox you forward newsletters to. Each one
+    summarized. Every morning, the top 5–8 items ranked against
+    your interests — emailed back in one digest.
+  steps:
+    - role: trigger
+      title: "Forward a newsletter to the agent."
+      body: >-
+        AgentMail fires a webhook on each forward. The agent
+        summarizes title, source, three takeaways.
+      catalog: webhook
+    - role: action
+      title: "It dedupes and ranks against your interests."
+      body: >-
+        Every morning, the agent picks the items most relevant
+        to your interests slot — and skips repeats.
+      catalog: agentmail
+    - role: outcome
+      title: "One email, every morning."
+      body: >-
+        Top picks first, deduped across overlapping newsletters.
+        @mention the Slack bot anytime to ask "what did I miss?"
+      catalog: agentmail
+
+connectors:
+  - catalog: agentmail
+    description: >-
+      The AgentMail CLI, preconfigured with your API key. The
+      agent uses it to read each forwarded newsletter, send the
+      morning digest back to you, and answer Slack questions
+      about past digests.
+    slots:
+      AGENTMAIL_API_KEY:
+        description: >-
+          Sign up at agentmail.to, then copy the API key from
+          the dashboard. The agent creates its own dedicated
+          forwarding inbox on first run.
+    ui:
+      headline: "Connect AgentMail with an API key."
+      blurb: >-
+        Mint an API key at agentmail.to and paste it. The agent
+        creates its dedicated newsletter inbox the first time
+        the webhook fires.
+      done_note: "AgentMail connected"
+
+channels:
+  - catalog: slack
+    description: >-
+      The agent gets its own Slack bot. @mention to ask "what
+      did I miss this week?", "what's been hot in AI lately?",
+      or to update your interests.
+    ui:
+      headline: "Give the Digest a Slack bot."
+      blurb: >-
+        Invite the bot to one channel for ad-hoc questions
+        about what your newsletters have been covering.
+      done_note: "Bot ready — invite it to a channel"
+
+  - catalog: webhook
+    description: >-
+      Generic webhook channel that fires the agent on every
+      AgentMail message.received event. After deploy, run
+      `agentmail webhooks create --url <agent-webhook-url> --event message.received`
+      from your terminal so AgentMail starts pushing each
+      forwarded newsletter to the agent in real time.
+
+  - type: cron
+    cron: "0 8 * * *"
+    timezone: UTC
+    description: "Composes and emails the daily digest at 08:00 in the user's timezone (adjust the cron expression and timezone in valet.yaml to match)."
